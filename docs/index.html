@@ -1,0 +1,252 @@
+﻿<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HKDSE Writing Handout · 可打印的 DSE 写作讲义</title>
+<style>
+:root{
+  --ink:#111; --muted:#5f625d; --paper:#fbfaf5; --line:#d9d4c5;
+  --yellow:#ffe97a; --green:#bfe9d8; --pink:#ffc9d8;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"DengXian","Microsoft YaHei","PingFang SC",sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.nav{
+  border-bottom:1px solid var(--line); background:rgba(251,250,245,.92);
+  position:sticky; top:0; z-index:20; backdrop-filter:blur(8px);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand .dot{width:10px;height:10px;background:var(--yellow);border:1px solid #111;display:inline-block}
+.nav a{text-decoration:none;font-size:14px}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  border:1px solid #111; padding:10px 16px; font-weight:700; font-size:14px;
+  background:#fff; transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:3px 3px 0 #111}
+.btn.primary{background:var(--yellow)}
+.btn.dark{background:#111;color:#fff;border-color:#111}
+.btn.dark:hover{box-shadow:3px 3px 0 var(--yellow)}
+.hero{padding:76px 0 54px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.eyebrow{font-family:Georgia,serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#4b4d48;margin:0 0 14px}
+h1{font-family:Georgia,"DengXian",serif;font-size:52px;line-height:1.18;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
+h1 .hl{background:linear-gradient(transparent 56%,var(--yellow) 56%);padding:0 4px}
+.lede{font-size:17px;color:#3c3f3a;max-width:620px;margin:0 0 26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.meta{margin-top:18px;font-size:12.5px;color:var(--muted)}
+.preview-frame{
+  background:#fff;border:1px solid #111;padding:10px;box-shadow:10px 10px 0 #111;
+  transform:rotate(.6deg);
+}
+.preview-frame img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.preview-caption{font-size:11px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between}
+.section{padding:64px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.section-head h2{font-family:Georgia,"DengXian",serif;font-size:31px;line-height:1.25;margin:0}
+.section-head p{margin:0;color:var(--muted);font-size:14px;max-width:430px;text-align:right}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid #111;padding:22px 22px 20px}
+.card .k{font-family:Georgia,serif;font-size:12px;color:#6b6d66;letter-spacing:.12em;margin-bottom:9px}
+.card h3{font-size:17px;line-height:1.4;margin:0 0 8px}
+.card p{font-size:14px;color:#4e514b;margin:0}
+.card .mark-y{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 3px}
+.card .mark-g{background:linear-gradient(transparent 58%,var(--green) 58%);padding:0 3px}
+.order{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);padding:22px;position:relative}
+.step:before{counter-increment:step;content:"0" counter(step);font-family:Georgia,serif;font-size:34px;color:#b9b3a2;position:absolute;top:12px;right:16px;line-height:1}
+.step h3{font-size:16px;margin:0 0 8px;padding-right:44px}
+.step p{font-size:14px;color:#4e514b;margin:0}
+.preview-wall{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+.shot{background:#fff;border:1px solid #111;padding:7px}
+.shot img{display:block;width:100%;height:auto}
+.shot.small{border-color:var(--line)}
+.shot-cap{font-size:12px;color:var(--muted);padding:7px 2px 0}
+.two-list{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{font-size:14px;padding:9px 0;border-bottom:1px solid #e7e2d5;display:flex;gap:10px}
+.checklist li:before{content:"□";color:#111;font-weight:700}
+.code{
+  background:#111;color:#f5f2e8;padding:20px 22px;overflow:auto;
+  font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;line-height:1.75;border:1px solid #111;
+}
+.code .g{color:#bfe9d8}
+.code .y{color:#ffe97a}
+.install{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;align-items:stretch}
+.install-note{background:var(--yellow);border:1px solid #111;padding:24px}
+.install-note h3{font-family:Georgia,serif;font-size:22px;margin:0 0 10px}
+.install-note p{font-size:14px;margin:0 0 12px}
+.install-note .small{font-size:12px;color:#4b4a3f}
+.footer{padding:30px 0 40px;font-size:12.5px;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer a{text-decoration:none;border-bottom:1px solid #bdb7a8}
+.tag{display:inline-block;border:1px solid #111;background:#fff;padding:4px 9px;font-size:11.5px;font-family:Georgia,serif;letter-spacing:.04em}
+.hr-note{border-left:3px solid var(--yellow);padding-left:14px;font-size:13.5px;color:#4e514b;margin:20px 0 0}
+@media(max-width:820px){
+  .hero-grid,.preview-wall,.install,.grid-3,.grid-2,.order,.two-list{grid-template-columns:1fr}
+  h1{font-size:38px}
+  .section-head{display:block}
+  .section-head p{text-align:left;margin-top:8px}
+  .nav-links a:not(.btn){display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span> HKDSE Writing Handout</div>
+    <nav class="nav-links">
+      <a href="#inside">内容</a>
+      <a href="#preview">预览</a>
+      <a href="#install">安装</a>
+      <a class="btn" href="../hkdse-writing-handout.skill">下载 skill</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">HKDSE English · Paper 2 Part A</p>
+      <h1>把写作课，整理成一份<span class="hl">能直接打印</span>的讲义。</h1>
+      <p class="lede">题目、立场、论点、15 个词汇、10 个句型、开头段和结尾段——按你的教学顺序排好。英文后面紧接翻译，句型拆到主谓宾，白底黑字，三种荧光笔，没有多余装饰。</p>
+      <div class="actions">
+        <a class="btn primary" href="../hkdse-writing-handout.skill">下载 skill</a>
+        <a class="btn" href="../assets/layout-reference.pdf">看 12 页排版参考</a>
+        <a class="btn" href="https://github.com/novemberschopin11mapleleave-design/hkdse-writing-handout">GitHub</a>
+      </div>
+      <div class="meta">A4 · 白底黑字 · 最多三种荧光笔 · 题目在最前 · 逐段翻译</div>
+    </div>
+    <div class="preview-frame">
+      <img src="preview-1.png" alt="讲义第一页预览">
+      <div class="preview-caption"><span>Page 01 · 题目与立场</span><span>12 pages</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inside">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>它把什么固定下来</h2>
+      <p>不是重新写一份教案，而是把你已经备好的内容，变成学生能直接用的讲义。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="k">01 / ORDER</div><h3>题目永远在最前面</h3><p>英文原题后紧接中文翻译，不设封面、不设目录，打开就是内容。</p></div>
+      <div class="card"><div class="k">02 / TRANSLATION</div><h3>每段英文都有“译：”</h3><p>词汇例句、句型例句、开头段、结尾段，翻译紧跟原文，不放到附录。</p></div>
+      <div class="card"><div class="k">03 / GRAMMAR</div><h3>句型拆到主谓宾</h3><p>每个省略号标明填什么词性、什么从句，并解释为什么这个词能放在这里。</p></div>
+      <div class="card"><div class="k">04 / CONTENT</div><h3>15 个词 + 10 个句型</h3><p>词性、释义、搭配、例句、翻译；句型公式、语法、例句、翻译，一项不少。</p></div>
+      <div class="card"><div class="k">05 / DESIGN</div><h3>白底黑字，最多三色</h3><p>黄色标题、绿色小标题、少量粉色重点。没有彩色卡片、阴影和装饰图标。</p></div>
+      <div class="card"><div class="k">06 / CHECK</div><h3>交付前自动检查</h3><p>题目开头、禁用字样、近空白页、英文与翻译是否被拆开，都有对应检查。</p></div>
+    </div>
+    <p class="hr-note">目标不是“生成一份文档”，而是让你可以不改排版、直接打印去上课。</p>
+  </div>
+</section>
+
+<section class="section" id="preview">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>实际长什么样</h2>
+      <p>下面三页来自真实的 12 页讲义：题目页、词汇页、句型页。</p>
+    </div>
+    <div class="preview-wall">
+      <div>
+        <div class="shot"><img src="preview-1.png" alt="题目与立场页"></div>
+        <div class="shot-cap">01 · 题目、翻译、有条件 thesis</div>
+        <div class="shot" style="margin-top:18px"><img src="preview-3.png" alt="句型与语法页"></div>
+        <div class="shot-cap">03 · 句型、省略号词性、主谓宾拆解</div>
+      </div>
+      <div>
+        <div class="shot small"><img src="preview-2.png" alt="词汇页"></div>
+        <div class="shot-cap">02 · 15 个核心词与短语</div>
+        <div class="install-note" style="margin-top:18px">
+          <h3>不是模板套壳</h3>
+          <p>词汇和句型都保留你给的顺序与说法。skill 只负责清理、翻译、补语法、排版。</p>
+          <p class="small">如果你给的是繁体，默认转简体；如果你给的是 15 个词、10 个句型，就按你的数量，不擅自改成别的。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>一份讲义的顺序</h2>
+      <p>固定顺序，方便你每次备课直接往里面放内容。</p>
+    </div>
+    <div class="order">
+      <div class="step"><h3>题目与翻译</h3><p>英文原题在最前，中文翻译紧跟其后。</p></div>
+      <div class="step"><h3>立场与论点</h3><p>有条件 thesis、两个核心论点、反方与反驳。</p></div>
+      <div class="step"><h3>200 字蓝图</h3><p>引言、主体一、主体二、让步反驳、结论。</p></div>
+      <div class="step"><h3>15 个核心词</h3><p>词性、释义、搭配、例句、翻译、省略号说明。</p></div>
+      <div class="step"><h3>10 个句型</h3><p>公式、省略号词性、主谓宾/从句、例句、翻译。</p></div>
+      <div class="step"><h3>开头与结尾</h3><p>写作策略、示范、逐段翻译、用词点评。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>安装与使用</h2>
+      <p>下载、解压、放进 skills 目录。下次直接给材料即可。</p>
+    </div>
+    <div class="install">
+      <div class="install-note">
+        <h3>最快的方式</h3>
+        <p>下载 <strong>hkdse-writing-handout.skill</strong>，解压后把 <strong>hkdse-writing-handout</strong> 文件夹放进你的 skills 目录。</p>
+        <p class="small">仓库里也保留了 HTML、CSS、渲染脚本和检查脚本，方便你改字号或换字体。</p>
+      </div>
+      <div class="code"><span class="g"># 1. 克隆仓库</span><br>git clone https://github.com/novemberschopin11mapleleave-design/hkdse-writing-handout.git<br><br><span class="g"># 2. 本地渲染与检查</span><br>python scripts/render_pdf.py input.html output.pdf<br>python scripts/check_pdf.py output.pdf<br><br><span class="y"># 3. 下次给材料</span><br>像今天这样：题目 + idea + vocab +<br>sentence pattern + 开头段 + 结尾段。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>交付前的硬检查</h2>
+      <p>这些检查已经写进 skill，不靠临场记忆。</p>
+    </div>
+    <div class="two-list">
+      <ul class="checklist">
+        <li>题目是否在 PDF 第一页最前</li>
+        <li>每段英文后是否有“译：”</li>
+        <li>句型是否标注省略号词性</li>
+        <li>是否拆出主语、谓语、宾语、从句</li>
+      </ul>
+      <ul class="checklist">
+        <li>是否出现“AI 指导”“教练”“Coach”</li>
+        <li>是否有封面、目录或额外说明</li>
+        <li>是否有近空白页或英文/翻译被拆开</li>
+        <li>荧光笔是否超过三种颜色</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div><strong>HKDSE Writing Handout</strong> · A printable writing-handout skill</div>
+    <div><a href="https://github.com/novemberschopin11mapleleave-design/hkdse-writing-handout">GitHub</a> · <a href="../assets/layout-reference.pdf">Layout PDF</a> · MIT</div>
+  </div>
+</footer>
+
+</body>
+</html>
