@@ -1,8 +1,10 @@
-﻿# HKDSE Writing Handout
+# HKDSE Writing Handout
 
 把 HKDSE English Paper 2 的题目、立场、论点、15 个词汇、10 个句型、开头段和结尾段，整理成一份可以直接打印的 A4 讲义。
 
 它不是通用模板生成器。它保留你给的内容和教学逻辑，只做四件事：清理、翻译、语法标注、排版。
+
+介绍页：https://novemberschopin11mapleleave-design.github.io/hkdse-writing-handout/
 
 ![讲义预览](docs/preview-1.png)
 
